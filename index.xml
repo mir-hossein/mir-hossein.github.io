@@ -6,8 +6,15 @@
     <description>Recent content on Mirhossein Rahmani &#39;s Personal Blog</description>
     <generator>Hugo</generator>
     <language>en-US</language>
-    <lastBuildDate>Sat, 28 Nov 2026 22:09:10 +0330</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 01:04:10 +0330</lastBuildDate>
     <atom:link href="https://mir-hossein.github.io/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Bypassing typed properties limitations ...</title>
+      <link>https://mir-hossein.github.io/posts/en/php-bypass-typed-properties-and-wakeup-trick/</link>
+      <pubDate>Wed, 09 Dec 2026 01:04:11 +0330</pubDate>
+      <guid>https://mir-hossein.github.io/posts/en/php-bypass-typed-properties-and-wakeup-trick/</guid>
+      <description>Bypassing the limitations of typed properties with a property-count manipulation trick. (+ __wakeup bypass)</description>
+    </item>
     <item>
       <title>PHP __toString() Invocation Trick</title>
       <link>https://mir-hossein.github.io/posts/en/php-tostring-trick/</link>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Bypassing typed properties limitations ...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="title" content="Bypassing typed properties limitations ..." />
+  <meta name="description" content="Bypassing the limitations of typed properties with a property-count manipulation trick. (&#43; __wakeup bypass)" />
+  <meta name="keywords" content="PHP, POP Chain, Gadget Chain, PHPGGC, Typed properties, Bypass typed properties, Property count manipulation, __Wakeup bypass" />
+  
+  <link rel="canonical" href="https://mir-hossein.github.io/posts/en/php-bypass-typed-properties-and-wakeup-trick/" />
+
+  <meta property="og:type" content="article" />  
+  <meta property="og:url" content="https://mir-hossein.github.io/posts/en/php-bypass-typed-properties-and-wakeup-trick/" />
+  <meta property="og:title" content="Bypassing typed properties limitations ..." />
+  <meta property="og:description" content="Bypassing the limitations of typed properties with a property-count manipulation trick. (&#43; __wakeup bypass)" />
+  
+  
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://mir-hossein.github.io/posts/en/php-bypass-typed-properties-and-wakeup-trick/" />
+  <meta name="twitter:title" content="Bypassing typed properties limitations ..." />
+  <meta name="twitter:description" content="Bypassing the limitations of typed properties with a property-count manipulation trick. (&#43; __wakeup bypass)" />
+  
+  
+  <link rel="stylesheet" href="https://mir-hossein.github.io/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://mir-hossein.github.io/css/styles.css">
+  
+  <script src="https://mir-hossein.github.io/js/bootstrap.min.js"></script>
+  <script src="https://mir-hossein.github.io/js/jquery-4.0.0.min.js"></script>
+  <script src="https://mir-hossein.github.io/js/script.js"></script>
+</head>
+
+<body>  
+  <header class="text-center"><h1 class="mx-auto text-white w-100 py-5 fw-bold">In the Name of GOD, the Most Gracious, the Most Merciful</h1></header>
+  
+  <nav class="navbar navbar-expand-lg">
+    <ul class="navbar-nav px-5">
+      <li class="nav-item">
+        <a href="https://mir-hossein.github.io/" title="Home">Home <img src="https://mir-hossein.github.io/icons/home.png" alt="Home!"/></a>
+      </li>
+      
+      <li class="nav-item">
+        <a href="https://mir-hossein.github.io/research/" title="Research">Research <img src="https://mir-hossein.github.io/icons/notes.png" alt="Research"/></a>
+      </li>
+      
+      <li class="nav-item" id="li-searchbox">
+        <a href="#" title="Search">Search <img src="https://mir-hossein.github.io/icons/search.png" alt="Search"/></a>
+      </li>
+      
+      <li class="nav-item no-hover" id="li-searchbox-extended">
+        <div class="container-fluid input-group">
+          <input type="text" class="form-control" id="searchbox"  aria-describedby="searchbox2" placeholder="Search by Google!" oninput="searchIt();">
+          
+          <span class="input-group-text">
+            <img src="https://mir-hossein.github.io/icons/search.png" alt="Search" id="by-google" class="search-by" onclick="googleSearch();" />
+          </span>
+        </div>
+      </li>
+        
+      <li class="nav-item no-hover ms-lg-auto rounded rounded-3" onchange="setMode();">
+        <div class="btn-group bg-gradient" role="group">
+          <input type="radio" class="btn-check" name="btnradio" id="btnradio-dark" autocomplete="off"  />
+          <label class="btn btn-outline-primary" for="btnradio-dark"><img src="https://mir-hossein.github.io/icons/moon.svg" alt="Moon" class="theme-mode-image" /></label>  
+          
+          <input type="radio" class="btn-check" name="btnradio" id="btnradio-light" autocomplete="off" checked />
+          <label class="btn btn-outline-primary" for="btnradio-light"><img src="https://mir-hossein.github.io/icons/sun.svg" alt="Sun" class="theme-mode-image" /></label>
+        </div>
+      </li>
+            
+      <li class="nav-item">
+        <a href="https://mir-hossein.github.io/index.xml" title="RSS">RSS <img src="https://mir-hossein.github.io/icons/rss.png" alt="RSS"/></a>
+      </li>
+      
+      <li class="nav-item">
+        <a href="https://mir-hossein.github.io/about/" title="About me">About me <img src="https://mir-hossein.github.io/icons/person.png" alt="Person"/></a>
+      </li>
+    </ul>
+  </nav>
+  
+  <br/>
+  
+  <aside class="left-side-content">&nbsp;</aside>
+  
+  <main class="container-fluid main-content" >
+
+    <article class="en-posts border-0"><header>
+        <div class="post-details">
+          <span class="text-center">
+            <span>
+              <h2>Bypassing typed properties limitations ...</h2>
+            </span>
+          </span>
+          <hr>
+          <div class="post-details text-center">
+            <img src="https://mir-hossein.github.io/icons/draft-date.png" class="small-icons" title="Draft" alt="Draft">
+            <time datetime="2026-12-04 10:27" class="post-date">Fri, 04 Dec 2026 22:27:09</time>
+            
+            <img src="https://mir-hossein.github.io/icons/edit.png" class="small-icons" title="Edit" alt="Edit">
+            <time datetime="2026-12-09 1:04" class="post-date">Wed, 09 Dec 2026 01:04:10</time>
+            
+            <img src="https://mir-hossein.github.io/icons/calendar.png" class="small-icons" title="Publish Date" alt="Publish Date">
+            <time datetime="2026-12-09 1:04" class="post-date">Wed, 09 Dec 2026 01:04:11</time>
+            <br/>
+            <img src="https://mir-hossein.github.io/icons/folder.png" class="small-icons" title="Category" alt="Category">
+            <span class="post-cat">Security</span>
+            
+            <img src="https://mir-hossein.github.io/icons/meter.png" class="small-icons" title="Difficulty level" alt="Difficulty level">
+            <span class="post-cat">Easy</span>
+            
+            <img src="https://mir-hossein.github.io/icons/clock.png" class="small-icons" title="Reading time" alt="Reading time">
+            <span class="post-readingtime">7  minutes</span>
+          </div>
+          <hr>
+        </div>
+      </header>
+
+<div class="card border-0 mt-3">
+  <header class="bg-danger text-white p-2">
+    <span id="disclaimer" class="align-middle h4 fw-bold">Disclaimer:</span>
+  </header>
+  <div class="card-body bg-dark text-white">
+    <span class="align-middle h4 text-danger">✗</span>
+This information is provided "AS IS" and without warranty.
+    <br/>
+    <span class="align-middle h4 text-danger">✗</span>
+We <span class="text-danger">DO NOT</span> take any responsibility for any misuse of this article, and this information is shared solely <span class="text-success">for scientific and educational purposes</span>.
+  </div>
+</div>
+<div class="card border-0 mt-3">
+  <header class="bg-success text-white p-2">
+    <span id="agreement" class="align-middle h4 fw-bold">Agreement:</span>
+  </header>
+  <div class="card-body bg-dark text-white">
+    <span class="align-middle h4 text-success">✓</span>
+    By reading this article, you agree to use the information provided <span class="text-success">only for legitimate purposes (such as legal penetration testing, bug bounty, etc.)</span>.
+    <br/>
+    <span class="align-middle h4 text-success">✓</span>
+    For emphasis: By reading this article, you agree to <span class="text-danger">never use the information provided for illegal, illegitimate, or malicious purposes</span>.
+  </div>
+</div>
+<hr>
+<p>This blog post is the fourth part of  <a href="../../../research/#PHP-Deserialization">PHP deserialization series</a>. The previous parts are available at the links below. This post has been separated from the previous one to better present the details.</p>
+<p><a href="../../../posts/en/php-tricks-guzzle-pop-chain/">Part 1: Re-introducing several PHP tricks and a new gadget chain for Guzzle &hellip;</a></p>
+<p><a href="../../../posts/en/php-termination-process-trick/">Part 2: Using PHP termination process to bypass __wakeup</a></p>
+<p><a href="../../../posts/en/php-tostring-trick/">Part 3: PHP __toString() Invocation Trick</a></p>
+<h3 class="mt-5" id="about-typed-properties">About typed properties</h3>
+<hr>
+<p>PHP 7.4 introduced typed properties, allowing developers to declare types for class properties. Their purpose is to ensure that assigned values conform to the declared type. But does everything always work as expected?</p>
+<h3 class="mt-5" id="unserialization-of-an-object">Unserialization of an object</h3>
+<hr>
+<p>To serialize objects in PHP, the following format is used to represent the output:</p>
+<p>Ordinary objects:</p>
+<div class="code bg-dark text-white p-1 rounded-1 mb-3 fw-bold">
+<span class="text-success">O</span>:<span class="text-success">length of the class name</span>:"<span class="text-success">class name</span>":<span class="text-danger">number of class properties</span>:{... property-value pairs come here ...}
+</div>
+<p>Customized objects with serializable: (C format)</p>
+<div class="code bg-dark text-white p-1 rounded-1 mb-3 fw-bold">
+<span class="text-success">C</span>:<span class="text-success">length of the class name</span>:"<span class="text-success">class name</span>":<span class="text-danger">length of property-value pairs</span>:{... property-value pairs come here ...}
+</div>
+<p><strong>Example:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-php" data-lang="php"><span style="display:flex;"><span><span style="color:#f92672">&lt;?</span><span style="color:#a6e22e">php</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">Class</span> <span style="color:#a6e22e">Foo</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> $bar <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;baz&#34;</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> $x <span style="color:#f92672">=</span> <span style="color:#ae81ff">123</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">serialize</span>(<span style="color:#66d9ef">new</span> <span style="color:#a6e22e">Foo</span>);
+</span></span></code></pre></div><p><strong>Result:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>O:3:<span style="color:#e6db74">&#34;Foo&#34;</span>:2:<span style="color:#f92672">{</span>s:3:<span style="color:#e6db74">&#34;bar&#34;</span>;s:3:<span style="color:#e6db74">&#34;baz&#34;</span>;s:1:<span style="color:#e6db74">&#34;x&#34;</span>;i:123;<span style="color:#f92672">}</span>
+</span></span></code></pre></div><p><strong>Analyse: (Left to right)</strong></p>
+<table class="table table-striped table-dark mb-3">
+  <thead>
+    <tr>
+      <th class="col">Serialized</th>
+      <th class="col">Explanation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>O</td>
+      <td>Object</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Length of class name.</td>
+    </tr>
+    <tr>
+      <td>"Foo"</td>
+      <td>Class name</td>
+    </tr>
+    <tr>
+      <td><span class="text-danger">2</span></td>
+      <td><span class="text-danger">Number of class properties</span></td>
+    </tr>
+    <tr>
+      <td>{ ... }</td>
+      <td>{ Property-Value pairs }</td>
+    </tr>
+  </tbody>
+</table>
+<p>Normally, PHP always shows the correct number of properties in the output. During unserialization, this number specifies how many property-value pairs the object contains, and PHP uses it to process them. Manipulating this number causes unexpected behavior in PHP. This blog post discusses two use cases for this purpose:</p>
+<ul>
+<li>Bypassing property types</li>
+<li>Bypassing <code>__wakeup</code></li>
+</ul>
+<h4 class="text-success mt-5" id="bypassing-property-types">Bypassing property types:</h4>
+<hr>
+<p>The property count manipulation trick allows attackers to bypass the typed properties limitations and assign an invalid type to them.</p>
+<p><strong>PoC:</strong> <a href="https://3v4l.org/7deSd#veol">[3v4l.org link]</a></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-php" data-lang="php"><span style="display:flex;"><span> <span style="color:#f92672">&lt;?</span><span style="color:#a6e22e">php</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Foo</span> {
+</span></span><span style="display:flex;"><span>   <span style="color:#66d9ef">public</span> $prop;
+</span></span><span style="display:flex;"><span> }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span> <span style="color:#66d9ef">Class</span> <span style="color:#a6e22e">Bar</span> {
+</span></span><span style="display:flex;"><span>   <span style="color:#66d9ef">public</span> <span style="color:#a6e22e">int</span> $a; <span style="color:#75715e">// &lt;== Bar::$a MUST be an integer but ...
+</span></span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>   <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">function</span> <span style="color:#a6e22e">__destruct</span>()
+</span></span><span style="display:flex;"><span>   {
+</span></span><span style="display:flex;"><span>     <span style="color:#a6e22e">var_dump</span>($this<span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">a</span>);
+</span></span><span style="display:flex;"><span>   }
+</span></span><span style="display:flex;"><span> }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span> <span style="color:#a6e22e">unserialize</span>(<span style="color:#e6db74">&#39;O:3:&#34;Bar&#34;:1:{s:1:&#34;a&#34;;O:3:&#34;Foo&#34;:2:{s:4:&#34;prop&#34;;s:3:&#34;baz&#34;;}}&#39;</span>);
+</span></span></code></pre></div><p><strong>Result:</strong> <a href="https://3v4l.org/7deSd#veol">[3v4l.org link]</a></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>PHP Warning:  unserialize<span style="color:#f92672">()</span>: Unexpected end of serialized data in /tmp/type-confusion-php-typed-properties.php on line <span style="color:#ae81ff">16</span>
+</span></span><span style="display:flex;"><span>PHP Warning:  unserialize<span style="color:#f92672">()</span>: Error at offset <span style="color:#ae81ff">55</span> of <span style="color:#ae81ff">57</span> bytes in /tmp/type-confusion-php-typed-properties.php on line <span style="color:#ae81ff">16</span>
+</span></span><span style="display:flex;"><span>object<span style="color:#f92672">(</span>Foo<span style="color:#f92672">)</span><span style="color:#75715e">#2 (1) {</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">[</span><span style="color:#e6db74">&#34;prop&#34;</span><span style="color:#f92672">]=</span>&gt;
+</span></span><span style="display:flex;"><span>  string<span style="color:#f92672">(</span>3<span style="color:#f92672">)</span> <span style="color:#e6db74">&#34;baz&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span></code></pre></div><p>Bar::$a MUST be an integer but it is an object (Foo). Please note that part of the  expression &ldquo;<code>...&quot;Foo&quot;:2:...</code>&rdquo; has been manipulated to 2 (it was originally 1, because the <code>Foo</code> class has only one property).</p>
+<p><strong>Limitation:</strong></p>
+<p>The property count manipulation trick to bypass typed properties covers:</p>
+<ul>
+<li><strong>PHP 7.4.x, PHP 8.0.x, PHP 8.1.x, PHP 8.2.x, PHP 8.3.x, PHP 8.4.x, PHP 8.5.x</strong>.</li>
+<li><strong><span class="text-danger">Doesn&rsquo;t work</span> in PHP 8.6.0+. (Fixed in PHP 8.6.0).</strong></li>
+<li>PHP EOL versions: <strong>PHP 7.4.x, PHP 8.0.x, PHP 8.1.x</strong>.</li>
+</ul>
+<p>Bypassing typed properties is <strong>especially dangerous for PHP internal (built-in) classes</strong> and that issue can even lead to RCE if the right conditions are met. (AAR, AAW, OOBR, OOBW, vector-to-vector or even RCE)</p>
+<p><strong>Review of the fix: PHP 8.6.0+</strong></p>
+<p>As explained above, tampering with the property count causes unexpected behavior. In this case, PHP accepts user-supplied input for the corresponding property without validating its type, which gives an attacker an opportunity to exploit this behavior.</p>
+<p>For PHP 8.6.0+, instead of assigning the wrong value to the property, its default value is set. This is done through the new ‍‍‍<code>var_restore_prop_default</code> function. <a href="https://github.com/php/php-src/blob/PHP-8.6.0/ext/standard/var_unserializer.re#L167-L176">The function link</a></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">static</span> zend_always_inline <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">var_restore_prop_default</span>(<span style="color:#66d9ef">php_unserialize_data_t</span> <span style="color:#f92672">*</span>var_hash, zend_object <span style="color:#f92672">*</span>obj, zend_property_info <span style="color:#f92672">*</span>info, zval <span style="color:#f92672">*</span>data)
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>	<span style="color:#75715e">/* A partially/incorrectly unserialized value may violate the property&#39;s
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">	 * declared type, so restore the default and keep the slot consistent. */</span>
+</span></span><span style="display:flex;"><span>	zval <span style="color:#f92672">*</span>tmp <span style="color:#f92672">=</span> <span style="color:#f92672">&amp;</span>obj<span style="color:#f92672">-&gt;</span>ce<span style="color:#f92672">-&gt;</span>default_properties_table[<span style="color:#a6e22e">OBJ_PROP_TO_NUM</span>(info<span style="color:#f92672">-&gt;</span>offset)];
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">Z_REFCOUNTED_P</span>(data)) {
+</span></span><span style="display:flex;"><span>		<span style="color:#a6e22e">var_push_dtor_value</span>(var_hash, data);
+</span></span><span style="display:flex;"><span>	}
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">ZVAL_COPY_OR_DUP_PROP</span>(data, tmp);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>The code, changes, and even the comment text are clear. <a href="https://github.com/php/php-src/pull/22263/files#diff-22314cb41b89cd823c95f1073b63956a80c293a1bb4bcc95d5b05d2388f75e3d">PR #22263</a>, <a href="https://github.com/php/php-src/pull/22481/files#diff-22314cb41b89cd823c95f1073b63956a80c293a1bb4bcc95d5b05d2388f75e3d">PR #22481</a>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-diff" data-lang="diff"><span style="display:flex;"><span>diff --git a/ext/standard/var_unserializer.re b/ext/standard/var_unserializer.re
+</span></span><span style="display:flex;"><span><span style="color:#75715e">@@ -677,18 +688,19 @@ second_try:
+</span></span></span><span style="display:flex;"><span> 		}
+</span></span><span style="display:flex;"><span> 
+</span></span><span style="display:flex;"><span> 		if (!php_var_unserialize_internal(data, p, max, var_hash)) {
+</span></span><span style="display:flex;"><span><span style="color:#f92672">-			if (info &amp;&amp; Z_ISREF_P(data)) {
+</span></span></span><span style="display:flex;"><span><span style="color:#f92672">-				/* Add type source even if we failed to unserialize.
+</span></span></span><span style="display:flex;"><span><span style="color:#f92672">-				 * The data is still stored in the property. */
+</span></span></span><span style="display:flex;"><span><span style="color:#f92672">-				ZEND_REF_ADD_TYPE_SOURCE(Z_REF_P(data), info);
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+			if (info) {
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+				var_restore_prop_default(var_hash, obj, info, data);
+</span></span></span><span style="display:flex;"><span> 			}
+</span></span><span style="display:flex;"><span> 			goto failure;
+</span></span><span style="display:flex;"><span> 		}
+</span></span><span style="display:flex;"><span> 
+</span></span><span style="display:flex;"><span> 		if (UNEXPECTED(info)) {
+</span></span><span style="display:flex;"><span> 			if (!zend_verify_prop_assignable_by_ref(info, data, /* strict */ 1)) {
+</span></span><span style="display:flex;"><span><span style="color:#f92672">-				zval_ptr_dtor(data);
+</span></span></span><span style="display:flex;"><span><span style="color:#f92672">-				ZVAL_UNDEF(data);
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+				var_restore_prop_default(var_hash, obj, info, data);
+</span></span></span><span style="display:flex;"><span> 				goto failure;
+</span></span><span style="display:flex;"><span> 			}
+</span></span></code></pre></div><p>Pay special attention to this removed part and its clear comment:</p>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;display:grid;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;display:grid;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">680
+</span><span style="background-color:#3c3d38"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">681
+</span></span><span style="background-color:#3c3d38"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">682
+</span></span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">683
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;display:grid;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>			<span style="color:#66d9ef">if</span> (info <span style="color:#f92672">&amp;&amp;</span> <span style="color:#a6e22e">Z_ISREF_P</span>(data)) {
+</span></span><span style="display:flex; background-color:#3c3d38"><span>				<span style="color:#75715e">/* Add type source even if we failed to unserialize.
+</span></span></span><span style="display:flex; background-color:#3c3d38"><span><span style="color:#75715e">				 * The data is still stored in the property. */</span>
+</span></span><span style="display:flex;"><span>				<span style="color:#a6e22e">ZEND_REF_ADD_TYPE_SOURCE</span>(<span style="color:#a6e22e">Z_REF_P</span>(data), info);
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>A real-world example:</strong></p>
+<p><a href="https://github.com/php/php-src/issues/22257">This PHP bug</a> uses the property-count manipulation trick; <code>Exception::getTraceAsString</code> expects <code>$trace</code> to be an array; assigning the wrong type to it can lead to an OOB read. (Type confusion leading to OOBR)</p>
+<p>They fixed the bug in PHP 8.6.0 (19 Nov 2026), but I think they forgot to fix the older PHP versions as well: 8.2, 8.3, 8.4 and 8.5.
+Their <a href="https://github.com/php/php-src/pull/22263/files#diff-f4ff9cf7c7b52c4bb025b78e301704c1f5797052950f6f0059ba3514c9c258ea">test</a> is based on <code>SplMaxHeap</code>, and it probably misled them.</p>
+<p>Also, no one had documented that the property-count manipulation trick is useful for bypassing typed properties.</p>
+<h4 class="text-success mt-5" id="bypassing-__wakeup">Bypassing __wakeup:</h4>
+<hr>
+<p>This trick is also useful for bypassing <code>__wakeup</code>.</p>
+<p><strong>PoC for __wakeup bypass:</strong> <a href="https://3v4l.org/aHZDT#veol">[3v4l.org link]</a></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-php" data-lang="php"><span style="display:flex;"><span> <span style="color:#f92672">&lt;?</span><span style="color:#a6e22e">php</span>
+</span></span><span style="display:flex;"><span> 
+</span></span><span style="display:flex;"><span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Foo</span> {
+</span></span><span style="display:flex;"><span>   <span style="color:#66d9ef">public</span> $prop;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>   <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">function</span> <span style="color:#a6e22e">__wakeup</span>() {
+</span></span><span style="display:flex;"><span>     <span style="color:#66d9ef">echo</span> <span style="color:#66d9ef">__METHOD__</span> <span style="color:#f92672">.</span> <span style="color:#e6db74">&#34; is running.</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>;
+</span></span><span style="display:flex;"><span>   }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>   <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">function</span>  <span style="color:#a6e22e">quux</span>() {
+</span></span><span style="display:flex;"><span>     <span style="color:#66d9ef">echo</span> <span style="color:#66d9ef">__METHOD__</span> <span style="color:#f92672">.</span> <span style="color:#e6db74">&#34; is running.</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>;
+</span></span><span style="display:flex;"><span>   }
+</span></span><span style="display:flex;"><span> }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span> <span style="color:#66d9ef">Class</span> <span style="color:#a6e22e">Bar</span> {
+</span></span><span style="display:flex;"><span>   <span style="color:#66d9ef">public</span> $a;
+</span></span><span style="display:flex;"><span>   
+</span></span><span style="display:flex;"><span>   <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">function</span> <span style="color:#a6e22e">__destruct</span>()
+</span></span><span style="display:flex;"><span>   {
+</span></span><span style="display:flex;"><span>     $this<span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">a</span><span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">quux</span>(); 
+</span></span><span style="display:flex;"><span>   }
+</span></span><span style="display:flex;"><span> }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span> <span style="color:#a6e22e">unserialize</span>(<span style="color:#e6db74">&#39;O:3:&#34;Bar&#34;:1:{s:1:&#34;a&#34;;O:3:&#34;Foo&#34;:2:{s:4:&#34;prop&#34;;s:3:&#34;baz&#34;;}}&#39;</span>);
+</span></span></code></pre></div><p><strong>Result: PHP 7.x, 8.0.0-8.6.0+ (20 Nov 2026)</strong> <a href="https://3v4l.org/aHZDT#veol">[3v4l.org link]</a></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>PHP Warning:  unserialize<span style="color:#f92672">()</span>: Unexpected end of serialized data in /tmp/wakeup-bypass.php on line <span style="color:#ae81ff">24</span>
+</span></span><span style="display:flex;"><span>PHP Warning:  unserialize<span style="color:#f92672">()</span>: Error at offset <span style="color:#ae81ff">55</span> of <span style="color:#ae81ff">57</span> bytes in /tmp/wakeup-bypass.php on line <span style="color:#ae81ff">24</span>
+</span></span><span style="display:flex;"><span>Foo::quux is running.
+</span></span></code></pre></div><p>The <code>quux</code> method was called without calling the <code>__wakeup</code> method. (<code>__wakeup</code> was bypassed.)</p>
+<p><strong>Limitation:</strong></p>
+<p>The property count manipulation trick to bypass <code>__wakeup</code> covers:</p>
+<ul>
+<li>
+<p>If the property hasn&rsquo;t any type:</p>
+<ul>
+<li><strong>PHP 7.x, PHP 8.x-8.6.0+</strong></li>
+<li><strong>Unlike <code>PHP-TPTW</code>, property count manipulation is based on a PHP bug.</strong></li>
+<li><strong><span class="text-success">Works</span> in PHP 8.6.0+</strong>.</li>
+</ul>
+</li>
+<li>
+<p>If the property has a type:</p>
+<ul>
+<li><strong>PHP 7.4.x, PHP 8.0.x, PHP 8.1.x, PHP 8.2.x, PHP 8.3.x, PHP 8.4.x, PHP 8.5.x</strong>.</li>
+<li><strong>Typed properties has been implemented since 7.4.</strong></li>
+<li><strong><span class="text-danger">Doesn&rsquo;t work</span> in PHP 8.6.</strong></li>
+</ul>
+</li>
+</ul>
+<h4 class="mt-5" id="applying-this-trick-to-a-pop-chain-in-phpggc">Applying this trick to a POP chain in PHPGGC:</h4>
+<hr>
+<p>We have three solutions:</p>
+<ul>
+<li>For a POP chain, you can implement the <code>process_serialized</code> method in <code>chain.php</code>.</li>
+<li>Create a wrapper that implements the <code>process_serialized</code> function.</li>
+<li>Do it manually.</li>
+</ul>
+<h3 class="mt-5" id="timeline">Timeline</h3>
+<hr>
+<table class="table table-striped table-dark table-responsive align-middle">
+  <thead>
+    <tr>
+      <th scope="col" class="nowrap col-3">Date</th>
+      <th scope="col">Description</th>
+    </tr>
+  </thead>
+  <tbody class="table-group-divider">
+    <tr>
+      <td scope="row">2015-Dec-03</td>
+      <td>PHP 7.0 was released.</td>
+    </tr>
+    <tr>
+      <td scope="row">2019-Nov-28</td>
+      <td>PHP 7.4 was released. (+Typed properties)</td>
+    </tr>
+    <tr>
+      <td scope="row">2026-Jun-08</td>
+      <td>
+<p><a href="https://github.com/php/php-src/issues/22257">A Heap OOBR bug</a> was reported to the PHP team that silently used the property-count manipulation trick. By Igor Sak-Sakovskiy (Positive Technologies).</td>
+</tr>
+<tr>
+<td scope="row">2026-Jun-09</td>
+<td>The PHP team fixed the bug. (Part 1) <a href="https://github.com/php/php-src/pull/22263">PR #22263</a></td>
+</tr>
+<tr>
+<td scope="row">2026-Jun-27</td>
+<td>The PHP team fixed the bug. (Part 2) <a href="https://github.com/php/php-src/pull/22481">PR #22481</a></td>
+</tr>
+<tr>
+<td scope="row">2026-Nov-19</td>
+<td>PHP 8.6 was released.</td>
+</tr>
+<tr>
+<td scope="row">2026-Nov-29</td>
+<td>
+I contacted the PHP team about the trick and the incomplete fix. <a href="https://github.com/php/php-src/issues/25885">The issue link #25885</a>.</td>
+</tr>
+<tr>
+<td scope="row">2026-Nov-29</td>
+<td>The blog post was published.</td>
+</tr>
+<tr>
+<td scope="row">2026-Dec-09</td>
+<td>The blog post was updated and split.</td>
+</tr></p>
+  </tbody>
+</table>
+<h3 class="mt-5" id="conclusion">Conclusion</h3>
+<hr>
+<p><strong>Unexpected behaviors of a programming language</strong> are dangerous; so I decided to document these issues.</p>
+<p>The PHP team does not consider <a href="https://github.com/php/php-src/security">unserialization-related issues as security issues</a>; however, I <a href="https://github.com/php/php-src/issues/25885">contacted</a> them to make changes if they see fit.</p>
+<p>I gave them <a href="https://github.com/php/php-src/issues/25885">two suggestions</a> and hope they will implement them:</p>
+<ul>
+<li>Re-check the type of each property after it is set, since other bugs may also allow property types to be bypassed.</li>
+<li>Do not process the object if the number of available properties does not match the declared count.</li>
+</ul>
+<div class="bd-callout bd-callout-warning rounded-3">
+<p>This blog post is part of <a href="../../../research/#PHP-Deserialization">a larger research project</a>. More articles will be published gradually.</p>
+</div>
+<h3 class="mt-5" id="commentsquestions">Comments/Questions</h3>
+<hr>
+<p>If you have any questions, please use <a href="https://github.com/mir-hossein/mir-hossein.github.io/issues/4">this link</a> to submit them.</p>
+
+ 
+    </article>
+  
+  </main>
+  
+  <aside class="right-side-content">&nbsp;</aside>
+  
+  <div class="modal fade" id="full-size-modal" aria-hidden="true" role="dialog">
+    <div class="modal-dialog modal-fullscreen bg-dark bg-opacity-50">
+      <div class="modal-content bg-dark bg-opacity-75 overflow-auto">
+        <div class="modal-header border-0">
+          <h5 class="modal-title text-white">&nbsp;</h5>
+        </div>
+        
+        <div class="modal-body mx-auto">
+          <img id="full-size-img"  src="https://mir-hossein.github.io/icons/home.png" />
+        </div>
+        
+        <div class="position-fixed top-0 end-0 my-3 container-fluid">
+          <button type="button" class="btn btn-danger w-100" data-bs-dismiss="modal" aria-label="close">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <footer class="containter-fluid text-center mx-auto text-white">
+    <div class="row">
+      <section class="col align-self-center">
+        &copy; 2022-2026
+      </section>
+    
+      <section class="col footer-center align-self-center">
+        <a href="https://mir-hossein.github.io/" title="Home">
+          <img src="https://mir-hossein.github.io/icons/home.png" alt="Home"/>
+        </a>
+        
+        <a href="https://github.com/mir-hossein" title="Github">
+          <img src="https://mir-hossein.github.io/icons/github.png" alt="Github"/>
+        </a>
+        
+        <a href="https://mir-hossein.github.io/about" title="About me">
+          <img src="https://mir-hossein.github.io/icons/person.png" alt="About Me"/>
+        </a>
+        
+        <a href="#" title="Up">
+          <img src="https://mir-hossein.github.io/icons/upward-arrow.png"/>
+        </a>
+      </section>
+    
+      <section class="col align-self-center">
+        Powered by <a href="https://gohugo.io/">Hugo</a> & My <img src="https://mir-hossein.github.io/icons/heart.png" class="powered-by heartbeat" alt="Heart"><br>    
+        Theme by <a href="https://mir-hossein.github.io/theme/" class="text-danger">MHR</a><br>
+        Icons by <a href="https://icons8.com" class="text-success">icons8.com</a>
+      </section>
+    </div>
+  </footer>
+</body>
+</html>
